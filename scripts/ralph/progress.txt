@@ -9,6 +9,8 @@
 - React Three Fiber: Use useRef<THREE.Mesh>(null) for mesh references with proper TypeScript types
 - React Three Fiber: useFrame with delta parameter for frame-rate-independent animations
 - React Three Fiber: Use useThree() to access camera and scene objects
+- React Three Fiber: Wrap all 3D components with React.memo to prevent unnecessary re-renders
+- React Three Fiber: Configure Canvas with dpr=[1, 2] and performance={{ min: 0.5 }} for adaptive performance
 - Mouse tracking: Normalize coordinates to -1 to 1 range with (x / width) * 2 - 1
 - Smooth animations: Use lerp formula current += (target - current) * lerpFactor
 - Touch events: Use { passive: true } for better scroll performance
@@ -25,6 +27,52 @@
 - Mobile navigation: Toggle menu visibility with state, use md:hidden for mobile-only elements
 - Smooth scroll: Requires id attributes on sections and scroll-smooth class on html element
 - Layout spacing: Add pt-16 to account for fixed navigation height
+- Performance: Always add displayName to memoized components for better debugging
+
+---
+
+## 2026-01-28 - US-013
+
+- Applied React.memo to all 3D components (RotatingBox, MouseReactiveCamera, ThreeBackground)
+- Added displayName to all memoized components for better debugging experience
+- Configured Canvas with dpr=[1, 2] for adaptive device pixel ratio handling
+- Set performance={{ min: 0.5 }} to allow graceful frame rate degradation under load
+- Made frameloop="always" explicit for clarity on continuous animation behavior
+- Verified existing useFrame implementation already optimized with delta parameter
+- Confirmed frustum culling unnecessary for simple single-model scene
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/three-background.tsx (applied React.memo to all components, added Canvas performance props)
+- scripts/ralph/AGENTS.md (documented performance optimization patterns)
+- scripts/ralph/prd.json (marked US-013 as passed)
+
+**Learnings:**
+- React.memo prevents unnecessary re-renders by memoizing component output
+- Must add displayName property to memoized components: Component.displayName = 'ComponentName'
+- displayName improves debugging in React DevTools and error messages
+- Canvas dpr prop accepts array [min, max] for device pixel ratio range
+- dpr=[1, 2] prevents over-rendering on high DPR devices while maintaining quality on standard displays
+- performance={{ min: 0.5 }} allows Three.js to reduce quality when frame rate drops
+- This creates adaptive performance that degrades gracefully rather than stuttering
+- frameloop prop has three options: 'always' (default), 'demand', 'never'
+- frameloop="always" runs animation loop continuously, best for animated scenes
+- frameloop="demand" only renders when changes occur, best for static scenes
+- useFrame already optimized - using delta parameter makes animations frame-rate-independent
+- Keep useFrame callbacks lightweight to maintain performance
+- Frustum culling automatically enabled in Three.js by default
+- Explicit frustum culling only needed for complex scenes with many objects
+- For simple scenes (single model, few lights), default culling is sufficient
+- @react-three/drei provides <Bounds> component for automatic frustum culling if needed
+- memo() imported from 'react' not from separate package
+- Pattern: const Component = memo(() => { ... }); Component.displayName = 'Component'
+- Memoized components only re-render when props change (referential equality check)
+- For components with no props or primitive props, memo provides maximum benefit
+- 3D scenes benefit most from memoization due to expensive WebGL operations
+- Canvas performance settings work together: dpr limits pixel count, performance allows degradation
+- These optimizations ensure smooth 60 FPS on modern devices
+- Monitor actual FPS using browser DevTools Performance tab or stats.js library
+- Target 60 FPS for smooth experience, 30 FPS minimum for acceptable performance
 
 ---
 
