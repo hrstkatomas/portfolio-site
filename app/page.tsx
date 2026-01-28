@@ -1,5 +1,6 @@
 'use client'
 
+import { CVSection } from "@/components/cv-section";
 import { HeroSection } from "@/components/hero-section";
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
@@ -26,13 +27,8 @@ export default function Home() {
       {/* Hero section with z-10 to layer above 3D background */}
       <HeroSection />
 
-      {/* Placeholder for next section */}
-      <section className="relative z-10 min-h-screen flex items-center justify-center bg-muted/30">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold mb-4">More content coming soon</h2>
-          <p className="text-muted-foreground">CV section will be here</p>
-        </div>
-      </section>
+      {/* CV section with experience and skills */}
+      <CVSection />
     </main>
   );
 }

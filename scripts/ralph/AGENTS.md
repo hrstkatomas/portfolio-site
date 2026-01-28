@@ -151,3 +151,35 @@ const ThreeBackground = dynamic(
 - Rotating model would spin the object itself
 - Camera rotation is better for mouse-reactive backgrounds as it feels more natural
 - Apply rotation directly to `camera.rotation.x` and `camera.rotation.y`
+
+## Discovered Patterns (US-007)
+
+### CV Section Layout
+
+- Use `relative z-10` to layer content above 3D background
+- Apply `bg-background/95` with `backdrop-blur-sm` for semi-transparent background
+- Use `max-w-4xl mx-auto` for centered content container with readable width
+- Add responsive padding: `py-20 px-4 sm:px-6 lg:px-8`
+
+### Timeline-Style Achievements
+
+- Use `border-l-2 border-primary` for left border timeline effect
+- Add `pl-6` padding to offset content from timeline border
+- Use `space-y-8` for consistent vertical spacing between achievements
+- Flex layout with `sm:flex-row sm:justify-between` for responsive date placement
+- Apply `last:pb-0` to remove padding from last item
+
+### Skills Display with Badges
+
+- Use ShadcnUI Badge component for skill tags
+- Install with `npx shadcn@latest add badge --yes`
+- Group skills by category with clear headings
+- Use `flex flex-wrap gap-2` for responsive badge layout
+- Apply `variant="secondary"` for subtle, professional appearance
+
+### Responsive Typography
+
+- Scale headings with breakpoints: `text-4xl sm:text-5xl` for main heading
+- Use `text-2xl sm:text-3xl` for section subheadings
+- Apply `text-muted-foreground` for secondary text like dates and descriptions
+- Use `leading-relaxed` for readable paragraph text
