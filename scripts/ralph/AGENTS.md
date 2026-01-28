@@ -55,3 +55,32 @@ Ralph is an autonomous AI agent loop that runs claude code repeatedly until all 
 - Import Google Fonts from `next/font/google` for optimal loading
 - Apply font className to `<body>` tag in layout for consistent typography
 - Inter font works well for modern developer portfolios
+
+## Discovered Patterns (US-004)
+
+### Lazy Loading 3D Scenes
+
+- Use `next/dynamic` with `{ ssr: false }` to prevent server-side rendering of 3D components
+- Implement `useState` + `useEffect` pattern to delay 3D loading until after component mount
+- This ensures hero content is visible immediately while 3D scene loads progressively
+- Page component must be client-side (`"use client"`) when using hooks for lazy loading
+
+### 3D Background Positioning
+
+- Use `fixed inset-0 z-0` for full-viewport 3D background that stays in place on scroll
+- Apply `z-10` to content sections (hero, CV, etc.) to layer them above 3D background
+- Add `relative` class to parent container when layering sections
+- Fixed positioning keeps 3D scene visible behind scrolling content
+
+### Dynamic Imports Pattern
+
+```tsx
+const ThreeBackground = dynamic(
+  () => import('@/components/three-background').then(mod => ({ default: mod.ThreeBackground })),
+  { ssr: false }
+);
+```
+
+- Named export requires `.then(mod => ({ default: mod.ComponentName }))` transform
+- `{ ssr: false }` prevents hydration issues with browser-only APIs (WebGL)
+- Component loads only on client, reducing initial bundle size
