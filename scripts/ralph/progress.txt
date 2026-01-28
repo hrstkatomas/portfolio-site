@@ -1,0 +1,43 @@
+## Codebase Patterns
+
+- Next.js: Use App Router with TypeScript
+- Tailwind CSS v4: Use @tailwindcss/postcss plugin instead of tailwindcss directly
+- Tailwind CSS v4: Avoid @apply for custom utilities, use direct CSS properties with hsl(var(--variable))
+- ShadcnUI: Use CSS variables approach with hsl() color format
+- Git: Always add .gitignore before first commit to exclude build artifacts
+
+---
+
+## 2026-01-28 - US-001
+
+- Implemented Next.js 16+ project initialization with TypeScript
+- Configured Tailwind CSS v4 with @tailwindcss/postcss
+- Set up ShadcnUI with components directory and utilities
+- Created basic app structure with layout and homepage
+- Added Button component as example ShadcnUI component
+
+**Files changed:**
+- package.json (created with Next.js 16, React 19, Tailwind v4, TypeScript)
+- tsconfig.json (configured for Next.js App Router)
+- next.config.ts (basic Next.js config)
+- tailwind.config.ts (configured with ShadcnUI CSS variables)
+- postcss.config.mjs (using @tailwindcss/postcss)
+- app/globals.css (Tailwind v4 compatible CSS with ShadcnUI variables)
+- app/layout.tsx (root layout with metadata)
+- app/page.tsx (homepage component)
+- components.json (ShadcnUI configuration)
+- components/ui/button.tsx (example ShadcnUI component)
+- lib/utils.ts (cn utility for class merging)
+- .gitignore (Next.js standard ignores)
+- .eslintrc.json (Next.js ESLint config)
+
+**Learnings:**
+- Tailwind CSS v4 requires @tailwindcss/postcss instead of the old tailwindcss PostCSS plugin
+- Tailwind CSS v4 doesn't support arbitrary @apply utilities like @apply border-border
+- Use direct CSS properties with hsl(var(--variable)) instead of @apply with custom utilities
+- Next.js 16 uses Turbopack by default for builds
+- Must add .gitignore before committing to avoid staging .next directory
+- create-next-app won't initialize in directory with existing files (like scripts/)
+- Manual setup allows more control over configuration
+
+---
