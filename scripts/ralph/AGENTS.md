@@ -329,3 +329,78 @@ const ThreeBackground = dynamic(
 - Use `text-4xl sm:text-5xl` for main heading scaling
 - Add descriptive subtitle with `text-xl text-muted-foreground`
 - Provide context about blog content in subtitle
+
+## Discovered Patterns (US-011)
+
+### Dynamic Routes in Next.js
+
+- Create dynamic routes with `[param]` folder naming: `app/blog/[slug]/page.tsx`
+- Use `generateStaticParams()` to pre-render all dynamic routes at build time
+- Access route parameters via `params` prop as Promise: `const { slug } = await params`
+- Use `notFound()` from `next/navigation` for 404 handling when content doesn't exist
+
+### Markdown Rendering with react-markdown
+
+- Install packages: `react-markdown`, `rehype-highlight`, `rehype-raw`, `remark-gfm`
+- Use `remarkPlugins` for markdown features (e.g., `remark-gfm` for GitHub Flavored Markdown)
+- Use `rehypePlugins` for HTML transformations (e.g., `rehype-highlight` for syntax highlighting)
+- Import highlight.js styles: `import 'highlight.js/styles/github-dark.css'`
+
+### Syntax Highlighting Configuration
+
+- `rehype-highlight` automatically detects code language from fenced code blocks
+- No additional configuration needed - works with markdown code fences like ````typescript`
+- Customize code block styling with `components` prop in ReactMarkdown
+- Apply different styles for inline code vs code blocks
+
+### Tailwind Typography Plugin
+
+- Install `@tailwindcss/typography` package for prose styling
+- Add to plugins array: `plugins: [require("@tailwindcss/typography")]`
+- Use `prose` class on markdown content wrapper for automatic styling
+- Add dark mode support: `prose-slate dark:prose-invert`
+- Remove max-width constraint: `max-w-none` to fill container
+
+### Blog Post Page Structure
+
+- Use article semantic HTML tag for blog post content
+- Create header section with title, date, author, and tags
+- Add border separator: `border-b border-border pb-8` after header
+- Include back navigation at top and bottom for better UX
+- Apply `min-h-screen` for full viewport height
+
+### Custom Markdown Component Styling
+
+- Customize markdown rendering with `components` prop
+- Differentiate inline code from code blocks by checking for `className`
+- Inline code: `bg-muted px-1.5 py-0.5 rounded text-sm`
+- Code blocks: `rounded-lg p-4 overflow-x-auto` on pre element
+- This ensures consistent styling with ShadcnUI theme
+
+### Date and Time Display
+
+- Use semantic `<time>` element with `dateTime` attribute for accessibility
+- Format date for display: `toLocaleDateString('en-US', options)`
+- Display metadata with text separators using `•` character
+- Apply `text-sm text-muted-foreground` for metadata styling
+
+### Navigation Patterns
+
+- Use `Link` component from `next/link` for internal navigation
+- Add back navigation with arrow icon for clear affordance
+- Include hover state: `hover:text-primary transition-colors duration-200`
+- Position back link at both top and bottom of long content
+
+### Post Metadata Display
+
+- Display title as large heading: `text-4xl sm:text-5xl font-bold`
+- Group metadata items with flex layout and separators
+- Show tags as badges below metadata line
+- Conditionally render optional fields (author, tags)
+
+### Content Width and Spacing
+
+- Use `max-w-4xl mx-auto` for optimal reading width on blog posts
+- Apply consistent spacing: `px-4 sm:px-6 lg:px-8 py-12`
+- Add generous margin between sections: `mb-8`, `mt-12`
+- Use border separators to divide header, content, and footer areas
