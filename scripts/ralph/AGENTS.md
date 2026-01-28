@@ -207,3 +207,65 @@ const ThreeBackground = dynamic(
 - Use `flex-shrink-0` on icons to prevent compression
 - Apply `group-hover:text-primary` to icons for coordinated color changes
 - Size icons consistently with `w-5 h-5` for visual balance
+
+## Discovered Patterns (US-009)
+
+### Blog Data Structure
+
+- Create TypeScript interfaces in dedicated `lib/blog.ts` file for reusability
+- Define `BlogPost` interface with required fields: title, slug, date, excerpt, content
+- Add optional fields (author, tags) for extensibility
+- Separate `BlogPostMetadata` interface for listing pages to optimize data loading
+
+### Content Directory Structure
+
+- Store blog posts in `content/blog/` directory at project root
+- Support both `.md` and `.mdx` file extensions for flexibility
+- Use YAML frontmatter between `---` delimiters for metadata
+- Keep content separate from source code for easier management
+
+### Type-Safe Content Loading
+
+- Use `gray-matter` package for parsing markdown frontmatter
+- Create utility functions in `lib/get-blog-posts.ts`:
+  - `getAllPostSlugs()`: Read filesystem for available posts
+  - `getPostBySlug(slug)`: Load single post with validation
+  - `getAllPosts()`: Load and sort all posts by date
+  - `getPostMetadata()`: Extract metadata only (no full content)
+- Use Node.js `fs` and `path` modules for filesystem access (server-side only)
+- Validate required frontmatter fields and throw descriptive errors
+
+### Filesystem Best Practices
+
+- Use `process.cwd()` to get project root in Next.js (not `__dirname`)
+- Check file existence with `fs.existsSync()` before reading
+- Try both `.md` and `.mdx` extensions when loading posts
+- Return `null` for missing posts rather than throwing
+- Log errors with `console.error()` for debugging
+
+### Type Guards and Filtering
+
+- Use type predicate filters to maintain correct TypeScript types
+- Pattern: `.filter((post): post is BlogPost => post !== null)`
+- This narrows Array<BlogPost | null> to Array<BlogPost>
+
+### Date Sorting
+
+- Store dates as strings in "YYYY-MM-DD" format
+- Sort using `new Date(date).getTime()` for numeric comparison
+- Default sort: newest first (descending order)
+
+### Frontmatter Requirements
+
+- Required fields: title, date, excerpt (throw if missing)
+- Optional fields: author, tags (undefined if not present)
+- Example frontmatter:
+  ```yaml
+  ---
+  title: "Post Title"
+  date: "2026-01-28"
+  excerpt: "Brief description"
+  author: "Author Name"
+  tags: ["tag1", "tag2"]
+  ---
+  ```
