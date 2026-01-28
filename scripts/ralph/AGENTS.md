@@ -24,9 +24,20 @@ Ralph is an autonomous AI agent loop that runs claude code repeatedly until all 
 - Stories should be small enough to complete in one context window
 - Always update AGENTS.md with discovered patterns for future iterations
 
+## Critical Constraints
+
+### DO NOT Run Persistent Server Processes
+
+- **NEVER** run `npm run dev`, `npm run start`, or any long-running server commands
+- These commands block the Ralph loop and prevent progression to next tasks
+- Development servers are persistent processes that will halt autonomous workflow
+- Use `npm run build` for verification instead - it completes and exits
+- Manual browser testing should be done outside the Ralph loop after all stories complete
+
 ## Discovered Patterns (US-002)
 
 ### Hero Section Best Practices
+
 - Use `min-h-screen` to ensure full viewport height for hero sections
 - Apply `scroll-smooth` class to `<html>` for smooth scroll behavior
 - Use `backdrop-blur-sm` with `bg-background/80` for semi-transparent glass effect
@@ -34,11 +45,13 @@ Ralph is an autonomous AI agent loop that runs claude code repeatedly until all 
 - Use `animate-bounce` for scroll indicators to draw attention
 
 ### Component Structure
+
 - Keep hero sections client-side (`"use client"`) for interactivity
 - Use semantic HTML with proper ARIA labels for accessibility
 - Responsive typography: use `text-5xl sm:text-6xl md:text-7xl` pattern for scaling
 
 ### Next.js Typography
+
 - Import Google Fonts from `next/font/google` for optimal loading
 - Apply font className to `<body>` tag in layout for consistent typography
 - Inter font works well for modern developer portfolios

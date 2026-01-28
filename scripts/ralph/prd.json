@@ -30,7 +30,7 @@
         "Responsive typography using ShadcnUI components",
         "Smooth scroll indicator to next section",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 2,
       "passes": true,
@@ -63,7 +63,7 @@
         "No 3D libraries loaded on initial page load (lazy loaded)",
         "Proper z-index layering: 3D scene behind hero content",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 4,
       "passes": false,
@@ -79,7 +79,7 @@
         "Basic lighting setup (ambient + directional lights)",
         "Model is visible and properly lit",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 5,
       "passes": false,
@@ -96,7 +96,7 @@
         "Effect works on both desktop and touch devices",
         "Rotation is subtle and doesn't distract from content",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 6,
       "passes": false,
@@ -112,7 +112,7 @@
         "Skills displayed with categories or tags using ShadcnUI",
         "Responsive layout for mobile and desktop",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 7,
       "passes": false,
@@ -128,7 +128,7 @@
         "Links open in new tab with proper attributes (rel='noopener noreferrer')",
         "Links styled with hover effects using ShadcnUI",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 8,
       "passes": false,
@@ -159,7 +159,7 @@
         "Each post links to individual post page",
         "Responsive grid layout using ShadcnUI",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 10,
       "passes": false,
@@ -176,7 +176,7 @@
         "Syntax highlighting for code blocks",
         "Back to blog list navigation",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 11,
       "passes": false,
@@ -192,7 +192,7 @@
         "Footer with social links and contact info",
         "Mobile-responsive navigation menu",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 12,
       "passes": false,
@@ -208,7 +208,7 @@
         "Reduce unnecessary re-renders with React.memo",
         "60 FPS on modern devices verified",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Build succeeds without errors"
       ],
       "priority": 13,
       "passes": false,
