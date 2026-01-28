@@ -5,6 +5,93 @@
 - Tailwind CSS v4: Avoid @apply for custom utilities, use direct CSS properties with hsl(var(--variable))
 - ShadcnUI: Use CSS variables approach with hsl() color format
 - Git: Always add .gitignore before first commit to exclude build artifacts
+- React Three Fiber: Use useRef<THREE.Mesh>(null) for mesh references with proper TypeScript types
+- React Three Fiber: useFrame with delta parameter for frame-rate-independent animations
+- React Three Fiber: Use useThree() to access camera and scene objects
+- Mouse tracking: Normalize coordinates to -1 to 1 range with (x / width) * 2 - 1
+- Smooth animations: Use lerp formula current += (target - current) * lerpFactor
+- Touch events: Use { passive: true } for better scroll performance
+
+---
+
+## 2026-01-28 - US-006
+
+- Added MouseReactiveCamera component for parallax effect
+- Implemented mouse position tracking normalized to -1 to 1 range
+- Applied smooth camera rotation using lerp interpolation (factor 0.1)
+- Added touch device support with touchmove event listener
+- Subtle rotation multiplier (0.3) prevents distraction from content
+- Used useRef for rotation values to avoid unnecessary re-renders
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/three-background.tsx (added MouseReactiveCamera component)
+- scripts/ralph/AGENTS.md (documented mouse-reactive patterns, lerp, touch support)
+
+**Learnings:**
+- useThree() hook provides access to camera, scene, and other Three.js objects
+- Normalizing mouse coordinates: (clientX / window.innerWidth) * 2 - 1 gives -1 to 1 range
+- Invert Y-axis with negative sign for natural camera movement matching cursor
+- Lerp formula: current += (target - current) * lerpFactor creates smooth damping
+- Lower lerp factor (0.1) = smoother/slower, higher = more responsive/snappier
+- Multiply normalized values by small factor (0.3) for subtle, non-distracting effect
+- Touch events: event.touches[0] gives primary touch point, same normalization applies
+- Use { passive: true } on touchmove for better scroll performance on mobile
+- Camera rotation (camera.rotation.x/y) creates parallax effect, better than rotating model
+- useRef for rotation tracking prevents re-renders, values updated in useFrame loop
+- Separate component for camera logic keeps code organized and reusable
+- Clean up event listeners in useEffect return to prevent memory leaks
+
+---
+
+## 2026-01-28 - US-005
+
+- Enhanced ThreeBackground component with animated rotating box model
+- Created RotatingBox component using useFrame for smooth animation loop
+- Implemented proper TypeScript types with useRef<THREE.Mesh>(null)
+- Configured professional material properties (metalness: 0.3, roughness: 0.4)
+- Used indigo color (#6366f1) for modern, professional appearance
+- Maintained existing lighting setup (ambient at 0.5 + directional at position [10,10,5])
+- Smooth rotation using delta * 0.2/0.3 for consistent cross-device animation
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/three-background.tsx (added RotatingBox component with useFrame animation)
+- scripts/ralph/AGENTS.md (documented 3D model setup, lighting, animation, and material patterns)
+
+**Learnings:**
+- useRef<THREE.Mesh>(null) requires importing * as THREE from 'three' for TypeScript types
+- useFrame((state, delta) => {}) provides frame-rate-independent animation via delta parameter
+- Multiply rotation by small values (0.2-0.3) for subtle, pleasant movement
+- Always check if ref.current exists before modifying: if (meshRef.current) { ... }
+- metalness and roughness properties create realistic, professional-looking materials
+- Standard material (meshStandardMaterial) responds well to both ambient and directional lighting
+- Separating animated components improves code organization and reusability
+- Camera position [0, 0, 5] with fov: 75 provides good perspective for centered models
+
+---
+
+## 2026-01-28 - US-004
+
+- Created ThreeBackground component with fixed positioning as full-viewport background
+- Implemented lazy loading using next/dynamic with { ssr: false } option
+- Added useState + useEffect pattern to delay 3D scene loading until after component mount
+- Integrated 3D background into homepage with proper z-index layering (z-0 for 3D, z-10 for content)
+- Hero content visible immediately, 3D scene loads progressively in background
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/three-background.tsx (created 3D background component with fixed positioning)
+- app/page.tsx (added dynamic import, useState/useEffect for progressive loading)
+- scripts/ralph/AGENTS.md (documented lazy loading and positioning patterns)
+
+**Learnings:**
+- next/dynamic with { ssr: false } prevents server-side rendering of browser-only 3D code
+- Named exports require .then(mod => ({ default: mod.ComponentName })) transform in dynamic imports
+- useState + useEffect pattern delays 3D loading until after initial render (hero visible first)
+- fixed inset-0 z-0 creates full-viewport background that stays in place on scroll
+- Page component must be client-side ("use client") when using hooks for lazy loading
+- Dynamic imports reduce initial bundle size - 3D libraries only loaded on client after mount
 
 ---
 
