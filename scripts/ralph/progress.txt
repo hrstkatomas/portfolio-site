@@ -17,6 +17,57 @@
 - External links: Always use target="_blank" and rel="noopener noreferrer"
 - Group hover: Use group class with group-hover: prefix for coordinated hover effects
 - Icons: Import from lucide-react, use flex-shrink-0 to prevent compression
+- Dynamic routes: Create with [param] folder naming, use generateStaticParams() for SSG
+- Markdown: Use react-markdown with rehype-highlight and remark-gfm for rendering
+- Tailwind Typography: Use @tailwindcss/typography with prose classes for styled content
+- Syntax highlighting: Import highlight.js styles (e.g., github-dark.css) for code blocks
+
+---
+
+## 2026-01-28 - US-011
+
+- Created dynamic route at /blog/[slug] for individual blog posts
+- Implemented markdown rendering with react-markdown, rehype-highlight, rehype-raw, remark-gfm
+- Installed and configured @tailwindcss/typography for prose styling
+- Added syntax highlighting using highlight.js with github-dark theme
+- Displayed post metadata: title, date, author, and tags with proper semantic HTML
+- Created back navigation links at top and bottom of post page
+- Used generateStaticParams() to pre-render all blog posts at build time
+- Applied notFound() for 404 handling when blog post doesn't exist
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- app/blog/[slug]/page.tsx (created individual blog post page)
+- package.json (added react-markdown, rehype-highlight, rehype-raw, remark-gfm, @tailwindcss/typography)
+- tailwind.config.ts (added @tailwindcss/typography plugin)
+- scripts/ralph/AGENTS.md (documented dynamic route and markdown rendering patterns)
+
+**Learnings:**
+- Dynamic routes in Next.js App Router use [param] folder naming convention
+- generateStaticParams() enables static generation of dynamic routes at build time
+- Route params are Promise in Next.js App Router: `const { slug } = await params`
+- notFound() from next/navigation provides built-in 404 handling
+- react-markdown with rehype-highlight automatically detects code language from fenced blocks
+- No extra config needed for syntax highlighting beyond installing packages and importing CSS
+- rehype-raw allows HTML in markdown, remark-gfm adds GitHub Flavored Markdown features
+- @tailwindcss/typography provides prose classes for automatic markdown styling
+- prose-slate dark:prose-invert creates theme-aware typography with dark mode support
+- max-w-none removes default max-width constraint from prose to fill container
+- Customize markdown components via components prop (pre, code elements)
+- Differentiate inline code from blocks by checking for className presence
+- Inline code: bg-muted px-1.5 py-0.5 rounded for ShadcnUI theme consistency
+- Code blocks: rounded-lg p-4 overflow-x-auto on pre element for horizontal scrolling
+- Semantic <time> element with dateTime attribute improves accessibility
+- Back navigation with ArrowLeft icon provides clear affordance for returning to list
+- Position back links at both top and bottom for better UX on long posts
+- Use article semantic tag for blog post content for proper HTML structure
+- Border separators (border-b, border-t) divide header, content, and footer areas
+- max-w-4xl mx-auto creates optimal reading width for long-form content
+- Display tags as badges with conditional rendering to handle missing data
+- Text separators using • character provide visual division between metadata items
+- Responsive heading sizes: text-4xl sm:text-5xl scales well across devices
+- Next.js builds dynamic routes as SSG when using generateStaticParams()
+- Build output shows ● (SSG) marker for statically generated dynamic routes
 
 ---
 
