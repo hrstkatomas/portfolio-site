@@ -1,10 +1,10 @@
 'use client'
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
-function RotatingBox() {
+const RotatingBox = memo(() => {
   const meshRef = useRef<THREE.Mesh>(null)
 
   useFrame((state, delta) => {
@@ -20,9 +20,11 @@ function RotatingBox() {
       <meshStandardMaterial color="#6366f1" metalness={0.3} roughness={0.4} />
     </mesh>
   )
-}
+})
 
-function MouseReactiveCamera() {
+RotatingBox.displayName = 'RotatingBox'
+
+const MouseReactiveCamera = memo(() => {
   const { camera } = useThree()
   const targetRotation = useRef({ x: 0, y: 0 })
   const currentRotation = useRef({ x: 0, y: 0 })
@@ -70,12 +72,19 @@ function MouseReactiveCamera() {
   })
 
   return null
-}
+})
 
-export function ThreeBackground() {
+MouseReactiveCamera.displayName = 'MouseReactiveCamera'
+
+export const ThreeBackground = memo(() => {
   return (
     <div className="fixed inset-0 z-0">
-      <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+      <Canvas
+        camera={{ position: [0, 0, 5], fov: 75 }}
+        dpr={[1, 2]}
+        performance={{ min: 0.5 }}
+        frameloop="always"
+      >
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1} />
         <RotatingBox />
@@ -83,4 +92,6 @@ export function ThreeBackground() {
       </Canvas>
     </div>
   )
-}
+})
+
+ThreeBackground.displayName = 'ThreeBackground'

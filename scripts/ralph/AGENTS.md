@@ -404,3 +404,42 @@ const ThreeBackground = dynamic(
 - Apply consistent spacing: `px-4 sm:px-6 lg:px-8 py-12`
 - Add generous margin between sections: `mb-8`, `mt-12`
 - Use border separators to divide header, content, and footer areas
+
+## Discovered Patterns (US-013)
+
+### React.memo for Performance Optimization
+
+- Wrap components with `React.memo()` to prevent unnecessary re-renders
+- Particularly important for 3D components that run on every frame
+- Always add `displayName` to memoized components for better debugging
+- Pattern: `const Component = memo(() => { ... }); Component.displayName = 'Component'`
+
+### Canvas Performance Settings
+
+- Use `dpr={[1, 2]}` to set device pixel ratio range (prevents high DPR devices from over-rendering)
+- Apply `performance={{ min: 0.5 }}` to allow frame rate degradation under load
+- Set `frameloop="always"` for continuous animation (default, but explicit is clear)
+- These settings ensure smooth performance across device capabilities
+
+### Animation Loop Optimization
+
+- `useFrame` is already optimized - using delta for frame-rate-independent animations is key
+- Avoid creating new objects or functions inside useFrame callback
+- Use `useRef` for values that change on every frame to prevent re-renders
+- Don't access DOM or perform expensive operations in animation loop
+
+### When Frustum Culling is Needed
+
+- Frustum culling automatically enabled in Three.js by default
+- Only needed explicitly for very complex scenes with many objects
+- For simple scenes (single model, few lights), default culling is sufficient
+- If implementing, use `<Bounds>` from @react-three/drei for automatic frustum culling
+
+### Performance Checklist
+
+1. Wrap all 3D components with React.memo
+2. Add displayName to memoized components for debugging
+3. Configure Canvas with dpr and performance props
+4. Use useRef for animation values to avoid re-renders
+5. Keep useFrame callbacks lightweight and efficient
+6. Monitor FPS on target devices (aim for 60 FPS)
