@@ -14,6 +14,41 @@
 - Touch events: Use { passive: true } for better scroll performance
 - Timeline layouts: Use border-l-2 with pl-6 for vertical timeline effect
 - Responsive content: Use max-w-4xl mx-auto for optimal reading width
+- External links: Always use target="_blank" and rel="noopener noreferrer"
+- Group hover: Use group class with group-hover: prefix for coordinated hover effects
+- Icons: Import from lucide-react, use flex-shrink-0 to prevent compression
+
+---
+
+## 2026-01-28 - US-008
+
+- Added talks subsection to CV component with external links
+- Created Talk interface with title, date, and url fields
+- Styled talks as interactive link cards with hover effects
+- Integrated lucide-react ExternalLink icon for visual feedback
+- Applied group hover for coordinated title and icon color changes
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/cv-section.tsx (added talks section with link cards)
+- scripts/ralph/AGENTS.md (documented external link patterns, hover effects, icon integration)
+
+**Learnings:**
+- target="_blank" opens links in new tab, always pair with rel="noopener noreferrer"
+- rel="noopener noreferrer" prevents security vulnerabilities and improves performance
+- group class on parent enables coordinated hover effects on child elements
+- group-hover: prefix allows children to respond to parent hover state
+- block with p-4 creates comfortable touch targets for interactive elements
+- border border-border with hover:border-primary provides subtle hover feedback
+- transition-colors duration-200 creates smooth, polished transitions
+- flex items-start justify-between positions icon at top-right
+- flex-shrink-0 prevents icons from compressing when text wraps
+- lucide-react provides consistent, high-quality icons
+- ExternalLink icon clearly indicates link opens externally
+- w-5 h-5 sizing creates balanced icon-to-text ratio
+- space-y-4 provides comfortable spacing between link cards
+- Text color transitions (group-hover:text-primary) create cohesive hover experience
+- rounded-lg with border creates card-like appearance for clickable areas
 
 ---
 
