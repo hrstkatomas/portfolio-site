@@ -28,6 +28,77 @@
 - Smooth scroll: Requires id attributes on sections and scroll-smooth class on html element
 - Layout spacing: Add pt-16 to account for fixed navigation height
 - Performance: Always add displayName to memoized components for better debugging
+- SEO: Use Next.js Metadata API with title.template in root layout for consistent titles
+- SEO: Export generateMetadata() async function for dynamic metadata in dynamic routes
+- SEO: Create app/sitemap.ts to dynamically generate sitemap from content
+- SEO: Place robots.txt in public/ directory for search engine crawler instructions
+
+---
+
+## 2026-01-28 - US-014
+
+- Enhanced root layout with comprehensive metadata (OpenGraph, Twitter Card, robots)
+- Configured title.template for consistent page titles: "%s | Tomas Hrstka"
+- Added metadataBase for absolute URL generation in metadata
+- Implemented metadata export for blog listing page
+- Created generateMetadata() async function for dynamic blog post metadata
+- Generated per-post OpenGraph and Twitter Card metadata with tags and author
+- Created robots.txt in public/ directory with crawl permissions and sitemap reference
+- Implemented dynamic sitemap generation in app/sitemap.ts
+- Sitemap includes homepage (priority 1.0), blog listing (0.8), and all posts (0.7)
+- Verified semantic HTML structure throughout (article, header, main, time, etc.)
+- Confirmed no images exist without alt text
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- app/layout.tsx (enhanced metadata with OpenGraph, Twitter, robots, metadataBase)
+- app/blog/page.tsx (added metadata export)
+- app/blog/[slug]/page.tsx (added generateMetadata function for dynamic metadata)
+- app/sitemap.ts (created dynamic sitemap generation)
+- public/robots.txt (created with crawl permissions and sitemap reference)
+- scripts/ralph/AGENTS.md (documented SEO and metadata patterns)
+- scripts/ralph/prd.json (marked US-014 as passed)
+
+**Learnings:**
+- Next.js Metadata API provides type-safe metadata configuration
+- title can be string or object with default and template properties
+- title.template uses %s placeholder replaced by child page titles
+- metadataBase required for absolute URL generation in OpenGraph and other metadata
+- metadataBase accepts URL object: new URL("https://example.com")
+- keywords array improves SEO signal (though not heavily weighted by modern search engines)
+- authors array format: [{ name: "Author Name" }] for single or multiple authors
+- creator field identifies content creator for search engines
+- OpenGraph type "article" for blog posts includes additional fields: publishedTime, authors, tags
+- OpenGraph type "website" for general pages (homepage, about, etc.)
+- Twitter card "summary_large_image" ideal for content with featured images
+- robots metadata controls search engine behavior: index, follow, googleBot settings
+- googleBot accepts max-video-preview, max-image-preview, max-snippet properties
+- Use -1 value for no limit on snippet/preview length
+- public/robots.txt file must include User-agent and Sitemap directives
+- Sitemap URL helps search engines discover sitemap more reliably
+- app/sitemap.ts exports default function returning MetadataRoute.Sitemap type
+- Sitemap entries include url, lastModified, changeFrequency, priority fields
+- Priority scale: 1.0 (highest) for homepage, 0.8 for main sections, 0.7 for content
+- changeFrequency options: always, hourly, daily, weekly, monthly, yearly, never
+- Use 'monthly' for stable pages, 'weekly' for dynamic content like blogs
+- getAllPostSlugs() or similar functions enable dynamic sitemap generation
+- Next.js automatically generates /sitemap.xml route from app/sitemap.ts
+- Build output shows ○ /sitemap.xml as static route
+- generateMetadata must be async function, receives props with params
+- Access route params via await: const { slug } = await params
+- Return Metadata object from generateMetadata for dynamic metadata
+- Metadata returned from generateMetadata merges with parent layout metadata
+- Use post data (title, excerpt, tags, author) to populate OpenGraph and Twitter metadata
+- Conditional metadata fields: use undefined for optional fields like authors
+- Semantic HTML already present throughout site: article, header, main, section, time
+- time element with dateTime attribute provides machine-readable dates
+- No images found in codebase, so no alt text issues to address
+- Future images should always include alt attribute, even if empty for decorative images
+- Proper heading hierarchy already in place: h1 for page titles, h2 for sections
+- ARIA labels already applied to interactive elements like icon-only buttons
+- TypeScript properly types Metadata and MetadataRoute.Sitemap from 'next'
+- Import type { Metadata } from 'next' for metadata type annotations
+- SEO optimization complete with metadata, sitemap, robots.txt, and semantic HTML
 
 ---
 
