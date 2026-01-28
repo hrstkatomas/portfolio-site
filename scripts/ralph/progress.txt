@@ -8,6 +8,32 @@
 
 ---
 
+## 2026-01-28 - US-002
+
+- Implemented hero section component with full viewport height
+- Added semi-transparent background using backdrop-blur-sm and bg-background/80
+- Configured responsive typography with Tailwind breakpoints (text-5xl sm:text-6xl md:text-7xl)
+- Added smooth scroll indicator with animate-bounce using lucide-react ChevronDown icon
+- Integrated Inter font from next/font/google in layout
+- Added scroll-smooth class to html element for smooth scrolling behavior
+
+**Files changed:**
+- components/hero-section.tsx (created hero section component)
+- app/page.tsx (integrated hero into homepage)
+- app/layout.tsx (added Inter font and scroll-smooth)
+- scripts/ralph/AGENTS.md (added hero section patterns)
+
+**Learnings:**
+- Client components ("use client") needed for click handlers and browser APIs like window.scrollTo
+- Backdrop blur effect (backdrop-blur-sm) works great with semi-transparent backgrounds (bg-background/80)
+- Z-index layering: use z-10 for hero content to prepare for z-0 3D background in future stories
+- Smooth scroll can be enabled globally with scroll-smooth class on html element
+- animate-bounce is built into Tailwind and works perfectly for scroll indicators
+- lucide-react icons already installed and integrated well with the project
+- Dev-browser skill excellent for visual verification during development
+
+---
+
 ## 2026-01-28 - US-001
 
 - Implemented Next.js 16+ project initialization with TypeScript
