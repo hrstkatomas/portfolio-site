@@ -4,6 +4,7 @@
 - Tailwind CSS v4: Use @tailwindcss/postcss plugin instead of tailwindcss directly
 - Tailwind CSS v4: Avoid @apply for custom utilities, use direct CSS properties with hsl(var(--variable))
 - ShadcnUI: Use CSS variables approach with hsl() color format
+- ShadcnUI: Install components with npx shadcn@latest add [component] --yes
 - Git: Always add .gitignore before first commit to exclude build artifacts
 - React Three Fiber: Use useRef<THREE.Mesh>(null) for mesh references with proper TypeScript types
 - React Three Fiber: useFrame with delta parameter for frame-rate-independent animations
@@ -11,6 +12,41 @@
 - Mouse tracking: Normalize coordinates to -1 to 1 range with (x / width) * 2 - 1
 - Smooth animations: Use lerp formula current += (target - current) * lerpFactor
 - Touch events: Use { passive: true } for better scroll performance
+- Timeline layouts: Use border-l-2 with pl-6 for vertical timeline effect
+- Responsive content: Use max-w-4xl mx-auto for optimal reading width
+
+---
+
+## 2026-01-28 - US-007
+
+- Created CVSection component with timeline-style achievements layout
+- Installed ShadcnUI Badge component for skill tags
+- Implemented responsive layout with flex breakpoints
+- Added skills grouped by categories (Frontend, Backend, Tools & DevOps)
+- Applied semi-transparent background with backdrop blur for layering
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/cv-section.tsx (created CV section with achievements and skills)
+- components/ui/badge.tsx (installed ShadcnUI Badge component)
+- app/page.tsx (integrated CVSection into homepage)
+- scripts/ralph/AGENTS.md (documented CV section patterns, timeline layout, badge usage)
+
+**Learnings:**
+- Timeline effect created with border-l-2 border-primary plus pl-6 offset
+- space-y-8 provides consistent vertical rhythm between timeline items
+- last:pb-0 utility removes padding from last item to prevent excess whitespace
+- flex with sm:flex-row sm:justify-between enables responsive date placement
+- Badge component perfect for skill tags with variant="secondary" for subtle look
+- flex flex-wrap gap-2 creates responsive, wrapping badge grid
+- max-w-4xl mx-auto centers content and maintains readable line length
+- Responsive padding pattern: py-20 px-4 sm:px-6 lg:px-8 scales well across devices
+- bg-background/95 with backdrop-blur-sm creates layered effect over 3D background
+- relative z-10 ensures content layers above fixed 3D background at z-0
+- TypeScript interfaces (Achievement, SkillCategory) provide type safety for data
+- Array.map with index key works for static content that won't reorder
+- text-muted-foreground creates visual hierarchy for secondary information
+- leading-relaxed improves readability of paragraph descriptions
 
 ---
 
