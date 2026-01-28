@@ -1,0 +1,234 @@
+{
+  "project": "Developer Portfolio",
+  "branchName": "ralph/portfolio-site",
+  "description": "Modern developer portfolio website with 3D interactive elements, CV section, and technical blog",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Initialize Next.js project with TypeScript and ShadcnUI",
+      "description": "As a developer, I need a Next.js project with TypeScript and ShadcnUI configured so that I can build the portfolio site.",
+      "acceptanceCriteria": [
+        "Next.js 16+ project initialized with TypeScript",
+        "ShadcnUI configured with components directory",
+        "Tailwind CSS configured and working",
+        "Basic layout component created",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Create semi-transparent hero section with brief description",
+      "description": "As a visitor, I want to see an impressive first viewport with a brief description overlaying a 3D background so that I immediately understand who the developer is.",
+      "acceptanceCriteria": [
+        "Hero section component created with full viewport height",
+        "Brief description text with name and title displayed",
+        "Semi-transparent background applied to hero content area",
+        "Hero section styled to overlay 3D background (z-index layering)",
+        "Responsive typography using ShadcnUI components",
+        "Smooth scroll indicator to next section",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Install and configure react-three/fiber dependencies",
+      "description": "As a developer, I need react-three/fiber and related 3D libraries installed so that I can build the interactive 3D scene.",
+      "acceptanceCriteria": [
+        "@react-three/fiber installed",
+        "@react-three/drei installed for helpers",
+        "three package installed as peer dependency",
+        "Basic Canvas component renders without errors",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create lazy-loaded 3D scene as hero background",
+      "description": "As a visitor, I want the 3D scene to load as a background after the hero text appears so that I can see content immediately while the 3D loads.",
+      "acceptanceCriteria": [
+        "3D scene component created with dynamic import",
+        "Canvas positioned as fixed/absolute background layer behind hero section",
+        "3D scene loads automatically after component mount (not requiring scroll)",
+        "Hero text visible immediately, 3D scene loads progressively in background",
+        "No 3D libraries loaded on initial page load (lazy loaded)",
+        "Proper z-index layering: 3D scene behind hero content",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Add placeholder 3D model to scene",
+      "description": "As a visitor, I want to see a 3D model in the scene so that the portfolio feels interactive and modern.",
+      "acceptanceCriteria": [
+        "Placeholder 3D model (box or simple humanoid) added to scene",
+        "Model positioned at center of canvas",
+        "Basic lighting setup (ambient + directional lights)",
+        "Model is visible and properly lit",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Add mouse-reactive 3D scene rotation",
+      "description": "As a visitor, I want the 3D scene to react to my mouse cursor position by rotating slightly so that I can look around the scene.",
+      "acceptanceCriteria": [
+        "Mouse position tracked across the viewport",
+        "Scene (camera or model) rotates slightly based on mouse X/Y position to create parallax effect",
+        "Smooth interpolation using lerp or damping for natural movement",
+        "Effect works on both desktop and touch devices",
+        "Rotation is subtle and doesn't distract from content",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Create CV section with achievements and skills",
+      "description": "As a visitor, I want to see a CV-like section with achievements and skills so that I can learn about the developer's background.",
+      "acceptanceCriteria": [
+        "CV section component created below hero viewport",
+        "Achievements list with dates and descriptions",
+        "Skills displayed with categories or tags using ShadcnUI",
+        "Responsive layout for mobile and desktop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Add talks section with external links",
+      "description": "As a visitor, I want to see links to talks the developer has given so that I can watch or learn more.",
+      "acceptanceCriteria": [
+        "Talks subsection added to CV section",
+        "Each talk has title, date, and external link",
+        "Links open in new tab with proper attributes (rel='noopener noreferrer')",
+        "Links styled with hover effects using ShadcnUI",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Create blog data structure and types",
+      "description": "As a developer, I need TypeScript types and data structure for blog posts so that I can build the blog section.",
+      "acceptanceCriteria": [
+        "BlogPost interface defined with title, slug, date, excerpt, content fields",
+        "Blog posts stored as MDX or markdown files in content directory",
+        "Type-safe content loading utility created",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Create blog listing page",
+      "description": "As a visitor, I want to see a list of technical blog posts so that I can choose what to read.",
+      "acceptanceCriteria": [
+        "Blog listing page created at /blog route",
+        "All blog posts listed with title, date, and excerpt",
+        "Posts sorted by date (newest first)",
+        "Each post links to individual post page",
+        "Responsive grid layout using ShadcnUI",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Create individual blog post page",
+      "description": "As a visitor, I want to read full blog posts so that I can learn from the technical content.",
+      "acceptanceCriteria": [
+        "Dynamic route created at /blog/[slug]",
+        "Blog post content rendered from markdown/MDX",
+        "Post metadata displayed (title, date, author)",
+        "Syntax highlighting for code blocks",
+        "Back to blog list navigation",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Add navigation and footer",
+      "description": "As a visitor, I want to navigate between sections and pages easily so that I can explore the portfolio.",
+      "acceptanceCriteria": [
+        "Navigation component with links to sections and blog",
+        "Smooth scroll to sections on homepage",
+        "Footer with social links and contact info",
+        "Mobile-responsive navigation menu",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Optimize 3D scene performance",
+      "description": "As a visitor, I want the 3D scene to run smoothly so that the experience is pleasant.",
+      "acceptanceCriteria": [
+        "Use useFrame for animation loop optimization",
+        "Implement frustum culling if needed",
+        "Reduce unnecessary re-renders with React.memo",
+        "60 FPS on modern devices verified",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Add metadata and SEO optimization",
+      "description": "As a developer, I want proper SEO so that my portfolio ranks well in search results.",
+      "acceptanceCriteria": [
+        "Metadata added to all pages (title, description, OG tags)",
+        "Semantic HTML structure throughout",
+        "Alt text on all images",
+        "sitemap.xml generated",
+        "robots.txt configured",
+        "Typecheck passes"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
