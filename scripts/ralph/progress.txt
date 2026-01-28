@@ -21,8 +21,62 @@
 - Markdown: Use react-markdown with rehype-highlight and remark-gfm for rendering
 - Tailwind Typography: Use @tailwindcss/typography with prose classes for styled content
 - Syntax highlighting: Import highlight.js styles (e.g., github-dark.css) for code blocks
+- Navigation: Use fixed positioning with z-50 to keep nav above all content
+- Mobile navigation: Toggle menu visibility with state, use md:hidden for mobile-only elements
+- Smooth scroll: Requires id attributes on sections and scroll-smooth class on html element
+- Layout spacing: Add pt-16 to account for fixed navigation height
 
 ---
+
+## 2026-01-28 - US-012
+
+- Created Navigation component with fixed positioning and mobile-responsive menu
+- Implemented smooth scroll to sections using scrollIntoView({ behavior: 'smooth' })
+- Added usePathname hook to detect if on homepage for conditional navigation behavior
+- Created Footer component with social links, quick links, and copyright
+- Integrated Navigation and Footer into root layout
+- Added id attributes to hero and CV sections for smooth scrolling
+- Added pt-16 padding to main content area to account for fixed navigation height
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- components/navigation.tsx (created fixed navigation with smooth scroll and mobile menu)
+- components/footer.tsx (created footer with social links and contact info)
+- app/layout.tsx (integrated Navigation and Footer components, added pt-16 spacing)
+- components/hero-section.tsx (added id="hero" for smooth scrolling)
+- components/cv-section.tsx (added id="cv" for smooth scrolling)
+- scripts/ralph/prd.json (marked US-012 as passed)
+
+**Learnings:**
+- Fixed navigation requires z-50 to stay above all content, including 3D backgrounds
+- bg-background/80 with backdrop-blur-md creates glass-morphism effect for navigation
+- border-b border-border provides subtle separation from page content
+- useState with boolean for mobile menu toggle: const [isMenuOpen, setIsMenuOpen] = useState(false)
+- usePathname() from next/navigation detects current route for conditional logic
+- On homepage, use scrollIntoView for smooth scroll; on other pages, use href="/#section" for navigation
+- Mobile menu button uses Menu/X icons from lucide-react for open/close states
+- aria-label on icon-only buttons improves accessibility
+- md:hidden class hides mobile menu button on desktop, md:flex shows desktop nav
+- Conditional mobile menu rendering: {isMenuOpen && <div>...</div>}
+- Mobile menu appears below nav bar with border-t for visual separation
+- Button elements for same-page scroll, Link for navigation to different pages
+- scrollToSection closes mobile menu after click with setIsMenuOpen(false)
+- Footer uses relative z-10 to layer above 3D background consistently with other sections
+- Grid layout for footer: grid-cols-1 md:grid-cols-3 creates responsive columns
+- Social icons in footer use group hover for coordinated color changes
+- Dynamic year in footer: new Date().getFullYear() keeps copyright current
+- pt-16 on children wrapper in layout prevents content from hiding under fixed nav
+- Section IDs must match navigation href values for smooth scroll to work
+- max-w-7xl mx-auto in navigation for wider layout (vs. max-w-4xl for content)
+- space-x-8 for desktop nav links provides comfortable spacing
+- space-y-3 for mobile nav items creates vertical rhythm
+- p-2 hover:bg-accent creates subtle interactive feedback for icon buttons
+- w-full text-left on mobile buttons makes entire area clickable and aligns text
+- Navigation persists across all pages via root layout integration
+- Footer appears at bottom of all pages via root layout integration
+- Quick links section in footer provides alternate navigation method
+- Contact info section with social links gives visitors multiple ways to connect
+- Copyright notice in footer provides legal protection and professionalism
 
 ## 2026-01-28 - US-011
 

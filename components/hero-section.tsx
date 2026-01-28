@@ -11,7 +11,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center">
+    <section id="hero" className="relative flex min-h-screen items-center justify-center">
       {/* Semi-transparent content area with z-index layering */}
       <div className="relative z-10 text-center px-6 py-12 rounded-2xl bg-background/80 backdrop-blur-sm max-w-3xl mx-4 border border-border/50 shadow-xl">
         <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6">
