@@ -113,3 +113,41 @@ const ThreeBackground = dynamic(
 - `metalness={0.3}` and `roughness={0.4}` create professional, realistic materials
 - Use hex colors like `#6366f1` (indigo) for modern, professional appearance
 - Avoid overly bright colors like "hotpink" for production 3D scenes
+
+## Discovered Patterns (US-006)
+
+### Mouse-Reactive Camera Rotation
+
+- Use separate component for camera control logic (MouseReactiveCamera)
+- Access camera via `useThree()` hook from @react-three/fiber
+- Track both target rotation (from mouse) and current rotation (interpolated)
+- Use `useRef` for rotation values to avoid re-renders
+
+### Mouse Position Normalization
+
+- Normalize mouse coordinates to -1 to 1 range for consistent rotation
+- Formula: `(event.clientX / window.innerWidth) * 2 - 1`
+- Invert Y-axis with negative sign for natural camera movement
+- Multiply by small factor (0.3) for subtle, non-distracting effect
+
+### Smooth Interpolation (Lerp)
+
+- Use lerp factor of 0.1 for smooth, natural camera movement
+- Formula: `current += (target - current) * lerpFactor`
+- Apply in `useFrame` hook for every animation frame
+- Lower lerp factor = smoother/slower, higher = more responsive/snappier
+
+### Touch Device Support
+
+- Add `touchmove` event listener alongside `mousemove`
+- Use `event.touches[0]` to get primary touch point
+- Apply same normalization logic as mouse input
+- Use `{ passive: true }` option for better scroll performance
+- Clean up both event listeners in useEffect return function
+
+### Camera Rotation vs Model Rotation
+
+- Rotating camera creates parallax effect (looking around the scene)
+- Rotating model would spin the object itself
+- Camera rotation is better for mouse-reactive backgrounds as it feels more natural
+- Apply rotation directly to `camera.rotation.x` and `camera.rotation.y`
