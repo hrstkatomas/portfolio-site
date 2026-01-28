@@ -84,3 +84,32 @@ const ThreeBackground = dynamic(
 - Named export requires `.then(mod => ({ default: mod.ComponentName }))` transform
 - `{ ssr: false }` prevents hydration issues with browser-only APIs (WebGL)
 - Component loads only on client, reducing initial bundle size
+
+## Discovered Patterns (US-005)
+
+### 3D Model Setup
+
+- Use `useRef<THREE.Mesh>(null)` for accessing mesh instances in React Three Fiber
+- Import `* as THREE` from 'three' for TypeScript types like `THREE.Mesh`
+- Position models at origin `[0, 0, 0]` (default) for center placement
+- Set camera at `[0, 0, 5]` with `fov: 75` for good perspective view
+
+### Lighting Best Practices
+
+- Use `ambientLight` with `intensity={0.5}` for base illumination
+- Add `directionalLight` at `position={[10, 10, 5]}` with `intensity={1}` for depth
+- This combination creates good visibility and shadow definition
+- Standard material (`meshStandardMaterial`) responds well to both light types
+
+### Animation with useFrame
+
+- `useFrame((state, delta) => {})` provides smooth animation loop
+- Use `delta` (time since last frame) for consistent rotation speed across devices
+- Multiply rotation by small values (0.2-0.3) for subtle, pleasant movement
+- Always check ref exists before modifying: `if (meshRef.current) { ... }`
+
+### Material Properties
+
+- `metalness={0.3}` and `roughness={0.4}` create professional, realistic materials
+- Use hex colors like `#6366f1` (indigo) for modern, professional appearance
+- Avoid overly bright colors like "hotpink" for production 3D scenes
