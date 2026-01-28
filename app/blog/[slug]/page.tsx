@@ -7,10 +7,43 @@ import remarkGfm from 'remark-gfm';
 import { ArrowLeft } from 'lucide-react';
 import { getPostBySlug, getAllPostSlugs } from '@/lib/get-blog-posts';
 import { Badge } from '@/components/ui/badge';
+import type { Metadata } from 'next';
 import 'highlight.js/styles/github-dark.css';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+// Generate metadata for each blog post
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Post Not Found",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    authors: post.author ? [{ name: post.author }] : undefined,
+    keywords: post.tags,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
+      authors: post.author ? [post.author] : undefined,
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+    },
+  };
 }
 
 // Generate static paths for all blog posts

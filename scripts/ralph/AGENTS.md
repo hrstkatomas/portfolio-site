@@ -443,3 +443,62 @@ const ThreeBackground = dynamic(
 4. Use useRef for animation values to avoid re-renders
 5. Keep useFrame callbacks lightweight and efficient
 6. Monitor FPS on target devices (aim for 60 FPS)
+
+## Discovered Patterns (US-014)
+
+### Metadata Configuration
+
+- Use Next.js Metadata API for all pages (export const metadata: Metadata)
+- Define title.template in root layout for consistent page titles across site
+- Pattern: `title: { default: "Site Title", template: "%s | Site Title" }`
+- Export generateMetadata() async function for dynamic metadata in dynamic routes
+- Access route params via props: `async function generateMetadata({ params }: Props)`
+
+### OpenGraph and Social Media Tags
+
+- Include OpenGraph tags for better social media sharing: type, locale, url, title, description, siteName
+- Add Twitter Card metadata: card, title, description
+- Use summary_large_image for Twitter card type when you have images
+- Set metadataBase in root layout for absolute URL generation
+- OpenGraph type "article" for blog posts, "website" for other pages
+
+### SEO Best Practices
+
+- Add keywords array for relevant search terms (not heavily weighted by search engines but doesn't hurt)
+- Include authors array with author name: `authors: [{ name: "Author Name" }]`
+- Set creator field to identify content creator
+- Configure robots metadata to control search engine crawling behavior
+- Use googleBot specific settings for Google crawler optimization
+
+### Robots Configuration
+
+- Set `index: true, follow: true` to allow search engine indexing
+- Configure max-video-preview, max-image-preview, max-snippet for rich results
+- Use -1 value for no limit on snippet/preview length
+- Create public/robots.txt file with User-agent and Sitemap directives
+- Sitemap URL in robots.txt helps search engines discover your sitemap
+
+### Dynamic Sitemap Generation
+
+- Create app/sitemap.ts file that exports default function returning MetadataRoute.Sitemap
+- Sitemap function returns array of URL objects with url, lastModified, changeFrequency, priority
+- Use getAllPostSlugs() or similar to dynamically include all blog posts
+- Priority values: 1.0 for homepage, 0.8 for main sections, 0.7 for content pages
+- changeFrequency: 'monthly' for stable pages, 'weekly' for blog listings, 'weekly' for posts
+- Next.js automatically generates /sitemap.xml route from this file
+
+### Semantic HTML Structure
+
+- Use semantic tags throughout: article, header, main, section, time, nav, footer
+- Apply dateTime attribute to time elements for machine-readable dates
+- Ensure all images have alt attributes (even if decorative, use empty alt="")
+- Use heading hierarchy properly: h1 for page title, h2 for sections, etc.
+- ARIA labels improve accessibility for icon-only buttons and interactive elements
+
+### Metadata Template Usage
+
+- Root layout title.template applies to all child pages automatically
+- Child pages can override with simple string: `title: "Page Title"`
+- Template %s gets replaced with child page title
+- Pages without title use default from root layout
+- Dynamic pages use generateMetadata for per-page customization

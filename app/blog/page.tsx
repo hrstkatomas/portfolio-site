@@ -2,6 +2,17 @@ import Link from 'next/link';
 import { getAllPostsMetadata } from '@/lib/get-blog-posts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Technical Blog",
+  description: "Thoughts on web development, TypeScript, React, and modern frontend architecture. Learn from practical examples and real-world experiences.",
+  openGraph: {
+    title: "Technical Blog | Tomas Hrstka",
+    description: "Thoughts on web development, TypeScript, React, and modern frontend architecture.",
+    type: "website",
+  },
+};
 
 export default function BlogPage() {
   const posts = getAllPostsMetadata();
