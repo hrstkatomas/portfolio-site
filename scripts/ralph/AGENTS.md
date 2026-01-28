@@ -269,3 +269,63 @@ const ThreeBackground = dynamic(
   tags: ["tag1", "tag2"]
   ---
   ```
+
+## Discovered Patterns (US-010)
+
+### Blog Listing Page Structure
+
+- Create route at `app/blog/page.tsx` for blog listing
+- Use server components by default (no "use client" needed) for better performance
+- Call `getAllPostsMetadata()` directly in component (server-side data fetching)
+- Responsive layout: `max-w-6xl` for wider content area (vs. `max-w-4xl` for reading)
+
+### ShadcnUI Card Component
+
+- Install Card component: `npx shadcn@latest add card --yes`
+- Use `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` for structured layout
+- Cards provide consistent spacing and visual hierarchy out of the box
+- Apply `h-full` to cards in grid to maintain equal heights
+
+### Responsive Grid Layout
+
+- Use `grid` with responsive columns: `md:grid-cols-2 lg:grid-cols-3`
+- Apply `gap-6` for comfortable spacing between cards
+- Single column on mobile by default, scales up on larger screens
+- This pattern works well for blog post listings and similar content
+
+### Interactive Link Cards
+
+- Wrap entire Card in Link component for clickable area
+- Add `group` class to Link for coordinated hover effects
+- Apply `hover:shadow-lg` and `hover:border-primary` to Card for visual feedback
+- Use `group-hover:text-primary` on CardTitle for coordinated color change
+- Add `transition-all duration-200` for smooth hover animations
+
+### Date Formatting
+
+- Use `new Date(dateString).toLocaleDateString()` for readable dates
+- Format options: `{ year: 'numeric', month: 'long', day: 'numeric' }`
+- This creates dates like "January 28, 2026" from "2026-01-28"
+- Display date in CardDescription for appropriate visual hierarchy
+
+### Empty State Handling
+
+- Check `posts.length === 0` for empty states
+- Display friendly message: "No blog posts yet. Check back soon!"
+- Use `text-center py-12` for empty state layout
+- Always handle empty states to avoid broken layouts
+
+### Tag Display with Badges
+
+- Use Badge component from ShadcnUI for post tags
+- Apply `variant="secondary"` for subtle appearance
+- Use `flex flex-wrap gap-2` for responsive tag layout
+- Add `text-xs` to badges for compact display
+- Conditionally render: `{post.tags && post.tags.length > 0 && ...}`
+
+### Page Header Best Practices
+
+- Center header content with `text-center mb-12`
+- Use `text-4xl sm:text-5xl` for main heading scaling
+- Add descriptive subtitle with `text-xl text-muted-foreground`
+- Provide context about blog content in subtitle
