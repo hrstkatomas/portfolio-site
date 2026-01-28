@@ -20,6 +20,43 @@
 
 ---
 
+## 2026-01-28 - US-009
+
+- Created BlogPost and BlogPostMetadata TypeScript interfaces in lib/blog.ts
+- Set up content/blog directory structure for markdown files
+- Implemented type-safe content loading utilities with gray-matter package
+- Added utilities: getAllPostSlugs, getPostBySlug, getAllPosts, getPostMetadata, getAllPostsMetadata
+- Created example blog post demonstrating YAML frontmatter format
+- Added validation for required frontmatter fields (title, date, excerpt)
+- Implemented automatic sorting by date (newest first)
+- TypeScript checks pass, build succeeds without errors
+
+**Files changed:**
+- lib/blog.ts (created TypeScript interfaces for blog posts)
+- lib/get-blog-posts.ts (created type-safe content loading utilities)
+- content/blog/example-post.md (example blog post with frontmatter)
+- package.json (added gray-matter dependency)
+- scripts/ralph/AGENTS.md (documented blog data structure patterns)
+
+**Learnings:**
+- gray-matter parses markdown frontmatter into data object and content string
+- Use process.cwd() in Next.js to get project root (not __dirname)
+- fs.existsSync() checks file existence before reading to handle missing files
+- Type predicate filters maintain correct TypeScript types: .filter((post): post is BlogPost => post !== null)
+- Store dates as "YYYY-MM-DD" strings, sort with new Date(date).getTime()
+- Validate required frontmatter fields early and throw descriptive errors
+- Return null for missing posts rather than throwing to allow graceful handling
+- Try both .md and .mdx extensions when loading posts for flexibility
+- Separate metadata interface optimizes data loading for listing pages
+- Node.js fs/path modules work in Next.js server-side functions
+- BlogPost interface with all required fields provides type safety
+- Optional fields (author, tags) allow extensibility without breaking existing posts
+- content/ directory at project root keeps content separate from source code
+- YAML frontmatter between --- delimiters is standard markdown metadata format
+- console.error() logs useful debugging info without breaking the application
+
+---
+
 ## 2026-01-28 - US-008
 
 - Added talks subsection to CV component with external links
