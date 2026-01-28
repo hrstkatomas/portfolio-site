@@ -162,7 +162,7 @@
         "Build succeeds without errors"
       ],
       "priority": 10,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
