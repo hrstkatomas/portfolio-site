@@ -8,6 +8,28 @@
 
 ---
 
+## 2026-01-28 - US-003
+
+- Installed @react-three/fiber for React Three.js integration
+- Installed @react-three/drei for helpful Three.js abstractions and utilities
+- Installed three as peer dependency for core Three.js functionality
+- Created basic Canvas component with simple mesh to verify installation works
+- All TypeScript checks pass
+
+**Files changed:**
+- package.json (added @react-three/fiber, @react-three/drei, three dependencies)
+- package-lock.json (locked dependency versions)
+- components/three-scene.tsx (created basic Canvas component for verification)
+
+**Learnings:**
+- @react-three/fiber requires 'use client' directive since it uses browser APIs
+- Basic Canvas setup needs at minimum: Canvas wrapper, lights, and a mesh
+- camera-controls@3.1.2 has engine warning for Node 22+ but doesn't affect build
+- Three.js installs cleanly alongside React 19 and Next.js 16
+- boxGeometry and meshStandardMaterial are lowercase in react-three/fiber JSX
+
+---
+
 ## 2026-01-28 - US-002
 
 - Implemented hero section component with full viewport height
