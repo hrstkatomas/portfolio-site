@@ -1,9 +1,16 @@
 import { Badge } from "@/components/ui/badge"
+import { ExternalLink } from "lucide-react"
 
 interface Achievement {
   title: string
   date: string
   description: string
+}
+
+interface Talk {
+  title: string
+  date: string
+  url: string
 }
 
 interface SkillCategory {
@@ -27,6 +34,24 @@ export function CVSection() {
       title: "Frontend Developer",
       date: "2018 - 2020",
       description: "Developed responsive web interfaces and improved user experience across multiple projects. Focused on performance optimization and accessibility."
+    }
+  ]
+
+  const talks: Talk[] = [
+    {
+      title: "Building Modern Web Apps with Next.js and TypeScript",
+      date: "October 2023",
+      url: "https://example.com/talks/nextjs-typescript"
+    },
+    {
+      title: "3D Web Experiences with React Three Fiber",
+      date: "June 2023",
+      url: "https://example.com/talks/react-three-fiber"
+    },
+    {
+      title: "Scaling React Applications",
+      date: "March 2023",
+      url: "https://example.com/talks/scaling-react"
     }
   ]
 
@@ -73,6 +98,34 @@ export function CVSection() {
                   {achievement.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Talks Section */}
+        <div className="mb-16">
+          <h3 className="text-2xl sm:text-3xl font-semibold mb-8">
+            Talks & Presentations
+          </h3>
+          <div className="space-y-4">
+            {talks.map((talk, index) => (
+              <a
+                key={index}
+                href={talk.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block group p-4 rounded-lg border border-border hover:border-primary transition-colors duration-200"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <h4 className="text-lg font-semibold group-hover:text-primary transition-colors duration-200 mb-1">
+                      {talk.title}
+                    </h4>
+                    <span className="text-sm text-muted-foreground">{talk.date}</span>
+                  </div>
+                  <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors duration-200 flex-shrink-0" />
+                </div>
+              </a>
             ))}
           </div>
         </div>

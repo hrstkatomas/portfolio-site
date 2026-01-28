@@ -183,3 +183,27 @@ const ThreeBackground = dynamic(
 - Use `text-2xl sm:text-3xl` for section subheadings
 - Apply `text-muted-foreground` for secondary text like dates and descriptions
 - Use `leading-relaxed` for readable paragraph text
+
+## Discovered Patterns (US-008)
+
+### External Links with Hover Effects
+
+- Use anchor tags with `target="_blank"` for external links
+- Always include `rel="noopener noreferrer"` for security and performance
+- Wrap links in `block` with `group` class for coordinated hover effects
+- Use `group-hover:` prefix to change multiple elements on hover
+
+### Interactive Link Cards
+
+- Create card-like links with `border border-border` and `rounded-lg`
+- Apply `hover:border-primary` for visual feedback on hover
+- Use `transition-colors duration-200` for smooth transitions
+- Add `p-4` padding for comfortable touch targets
+
+### Icon Integration with lucide-react
+
+- Import icons from `lucide-react` (e.g., `ExternalLink`)
+- Position icons with flex layout: `flex items-start justify-between`
+- Use `flex-shrink-0` on icons to prevent compression
+- Apply `group-hover:text-primary` to icons for coordinated color changes
+- Size icons consistently with `w-5 h-5` for visual balance
